@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>島宇手作 🐢 深度預約服務</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#F4F7F5',
+                            100: '#E6ECE9',
+                            200: '#CCDCD3',
+                            500: '#8FA89B',
+                            800: '#3D5246',
+                            900: '#2C3E35',
+                        },
+                        oatmeal: {
+                            50: '#FAF8F5',
+                            100: '#F4F1EA',
+                            200: '#E8E3D7',
+                            800: '#5C5446',
+                        },
+                        terracotta: {
+                            50: '#FDFBF9',
+                            100: '#F7ECE9',
+                            500: '#D9A08F',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FAF8F5;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(35%) sepia(12%) saturate(541%) hue-rotate(97deg) brightness(97%) contrast(88%);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="text-sage-900 min-h-screen flex flex-col justify-between">
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-sage-900 text-oatmeal-100 px-6 py-3 rounded-full shadow-lg z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center space-x-2 text-sm">
+        <span id="toast-text">複製成功！</span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Selection (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+            <div class="bg-oatmeal-100 rounded-3xl p-5 border border-sage-200/40 relative overflow-hidden">
+                <span class="text-[10px] bg-sage-500 text-white px-2.5 py-0.5 rounded-full font-light tracking-wider">深度自我覺察室</span>
+                <h2 class="text-xl font-bold tracking-widest text-sage-900 mt-2">一對一靈魂藍圖深度解盤預約</h2>
+                <p class="text-xs text-sage-600 mt-1 leading-relaxed font-light">
+                    面臨人生的十字路口，不知道該往哪裡去？由沐曦老師親自為你解析生命靈盤，在深夜高頻磁場中為你編織、持咒加持專屬水晶守護。
+                </p>
+            </div>
+
+            <h3 class="text-sm font-bold text-sage-900 tracking-wider">🔮 選擇你想預約的心靈諮詢服務</h3>
+
+            <div class="space-y-3">
+                <!-- Service A -->
+                <div onclick="selectBookingService('tarot_single', 600, '生命靈數/塔羅：單題精準解析')" class="booking-card p-4 rounded-2xl border border-sage-200/50 bg-white hover:border-sage-500 cursor-pointer transition-all flex justify-between items-start">
+                    <div class="space-y-1 pr-3">
+                        <h4 class="text-xs font-bold text-sage-900 flex items-center">
+                            <span class="booking-radio w-3.5 h-3.5 rounded-full border border-sage-300 mr-2 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-sage-800 hidden"></span></span>
+                            生命靈數/塔羅：單題精準解析
+                        </h4>
+                        <p class="text-[10px] text-sage-500 font-light">針對當前單一特定工作、感情、生活內耗卡點進行透視。</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="text-xs font-bold text-sage-900">NT$ 600</span>
+                        <p class="text-[9px] text-sage-400">手鍊加購價 $500</p>
+                    </div>
+                </div>
+
+                <!-- Service B -->
+                <div onclick="selectBookingService('tarot_full', 1600, '生命靈數/塔羅：全面靈魂解析')" class="booking-card p-4 rounded-2xl border border-sage-200/50 bg-white hover:border-sage-500 cursor-pointer transition-all flex justify-between items-start">
+                    <div class="space-y-1 pr-3">
+                        <h4 class="text-xs font-bold text-sage-900 flex items-center">
+                            <span class="booking-radio w-3.5 h-3.5 rounded-full border border-sage-300 mr-2 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-sage-800 hidden"></span></span>
+                            生命靈數/塔羅：全面靈魂解析
+                        </h4>
+                        <p class="text-[10px] text-sage-500 font-light">全盤解碼天生命數、流年大運、空缺補足，理清未來一年的軌道方向。</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="text-xs font-bold text-sage-900">NT$ 1,600</span>
+                        <p class="text-[9px] text-sage-400">手鍊加購價 $1,500</p>
+                    </div>
+                </div>
+
+                <!-- Service C -->
+                <div onclick="selectBookingService('bazi_crisis', 3500, '通靈/五行八字：重大抉擇與長期迷惘深度解盤')" class="booking-card p-4 rounded-2xl border border-sage-200/50 bg-white hover:border-sage-500 cursor-pointer transition-all flex justify-between items-start">
+                    <div class="space-y-1 pr-3">
+                        <h4 class="text-xs font-bold text-sage-900 flex items-center">
+                            <span class="booking-radio w-3.5 h-3.5 rounded-full border border-sage-300 mr-2 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-sage-800 hidden"></span></span>
+                            通靈/五行八字：重大決策深度解盤
+                        </h4>
+                        <p class="text-[10px] text-sage-500 font-light">理清本命八字五行喜忌，幫助正經歷劇烈轉折與長期靈魂超載的重度島民。</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="text-xs font-bold text-sage-900">NT$ 3,500</span>
+                        <p class="text-[9px] text-sage-400">（深度諮詢解盤）</p>
+                    </div>
+                </div>
+
+                <!-- Service D -->
+                <div onclick="selectBookingService('quiz_upgrade', 300, '【新客限定】問卷 $300 暖心升級一對一調頻')" class="booking-card p-4 rounded-2xl border border-terracotta-200 bg-terracotta-50 hover:border-terracotta-500 cursor-pointer transition-all flex justify-between items-start animate-pulse">
+                    <div class="space-y-1 pr-3">
+                        <h4 class="text-xs font-bold text-sage-900 flex items-center">
+                            <span class="booking-radio w-3.5 h-3.5 rounded-full border border-sage-300 mr-2 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-sage-800 hidden"></span></span>
+                            不記名問卷 ➔ $300 暖心一對一調頻 (新客限一次)
+                        </h4>
+                        <p class="text-[10px] text-sage-600 font-light">根據您的問卷回饋，沐曦老師進行3句話調頻，<strong>並免費贈送一顆引路水晶原礦小滾石</strong>！</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="text-xs font-bold text-terracotta-500">NT$ 300</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Booking Form (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-3xl p-5 border border-sage-200/50 shadow-md space-y-4">
+                <div class="border-b border-sage-100 pb-2">
+                    <h4 class="font-bold text-sage-900 text-sm">📝 填寫預約單資料</h4>
+                </div>
+
+                <form id="booking-form" onsubmit="event.preventDefault();" class="space-y-4 text-xs">
+                    <!-- LINE Name -->
+                    <div>
+                        <label class="block text-[10px] text-sage-500 font-medium mb-1">您的 LINE 暱稱 <span class="text-red-500">*</span></label>
+                        <input type="text" id="bk-linename" required class="w-full rounded-xl border-sage-200 text-xs p-2.5 focus:ring-sage-500" placeholder="方便沐曦對齊預約">
+                    </div>
+
+                    <!-- Birthday -->
+                    <div>
+                        <label class="block text-[10px] text-sage-500 font-medium mb-1">您的西元出生年月日 <span class="text-red-500">*</span></label>
+                        <input type="date" id="bk-birthday" required onchange="onBirthdateChange()" class="w-full rounded-xl border-sage-200 text-xs p-2.5 focus:ring-sage-500 text-sage-800 font-mono">
+                    </div>
+
+                    <!-- Instant Numerology feature -->
+                    <div id="bk-numerology-preview" class="hidden bg-sage-50 border border-sage-200/30 rounded-2xl p-4 transition-all duration-300 scale-95 opacity-0">
+                        <div class="flex items-start space-x-2">
+                            <span class="text-2xl">🐢</span>
+                            <div class="space-y-0.5">
+                                <div class="flex items-center space-x-1">
+                                    <span class="text-[8px] bg-sage-500 text-white px-1 py-0.5 rounded font-bold">慢慢小助理提示</span>
+                                    <span class="text-[9px] text-sage-500">您天生的生命主命數為：</span>
+                                </div>
+                                <h5 class="text-sm font-extrabold text-sage-900">
+                                    主命數 <span id="num-lp" class="text-base text-terracotta-500">?</span> 號人
+                                </h5>
+                                <p id="num-desc" class="text-[9px] text-sage-600 leading-relaxed font-light italic">
+                                    計算中...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selected Service Display -->
+                    <div>
+                        <label class="block text-[10px] text-sage-500 font-medium mb-1">已選定的諮詢項目 <span class="text-red-500">*</span></label>
+                        <input type="text" id="bk-service-display" readonly required class="w-full rounded-xl border-sage-200 text-xs bg-oatmeal-100 text-sage-800 p-2.5 font-medium cursor-not-allowed" placeholder="請在左側點選您要預約的服務">
+                        <input type="hidden" id="bk-service-id">
+                    </div>
+
+                    <!-- Theme -->
+                    <div>
+                        <label class="block text-[10px] text-sage-500 font-medium mb-1">欲調頻的心靈主題？</label>
+                        <select id="bk-theme" class="w-full rounded-xl border-sage-200 text-xs p-2.5 bg-white text-sage-800 focus:ring-sage-500">
+                            <option value="職場與事業">💼 職場與事業卡關 (人際、轉換)</option>
+                            <option value="感情與婚姻">💕 情感與親密關係 (失衡、溝通)</option>
+                            <option value="自我價值與焦慮">☀️ 自我情緒內耗 (失眠、焦慮缺乏自信)</option>
+                            <option value="其他人生重大轉折">🔮 其他 (想與沐曦老師安靜對話)</option>
+                        </select>
+                    </div>
+
+                    <!-- Problem description -->
+                    <div>
+                        <label class="block text-[10px] text-sage-500 font-medium mb-1">簡述目前您卡住的困惑或想諮詢的問題</label>
+                        <textarea id="bk-problem" rows="3" class="w-full rounded-xl border-sage-200 text-xs p-2.5 focus:ring-sage-500" placeholder="例如：最近剛好面臨要不要換工作的十字路口，希望沐曦老師幫我做全盤分析..."></textarea>
+                    </div>
+
+                    <button type="button" onclick="generateBookingManifest()" class="w-full py-3 bg-sage-900 hover:bg-sage-800 text-oatmeal-50 rounded-full font-medium tracking-widest text-xs transition-all shadow transform hover:-translate-y-0.5">
+                        ✨ 生成並預覽預約代碼
+                    </button>
+                </form>
+            </div>
+
+            <!-- Booking manifest output -->
+            <div id="booking-manifest-box" class="hidden bg-oatmeal-100 rounded-3xl p-5 border border-sage-200/50 shadow-md space-y-3">
+                <div class="text-center">
+                    <span class="text-xl">🎫</span>
+                    <h4 class="font-bold text-sage-900 text-xs mt-1">預約代碼已生成！</h4>
+                    <p class="text-[9px] text-sage-500">複製下方完整代碼，貼回 LINE 私訊沐曦老師排程：</p>
+                </div>
+                <textarea id="booking-manifest-txt" readonly class="w-full h-36 rounded-2xl border border-sage-200 text-[10px] p-3 bg-white text-sage-800 font-mono leading-relaxed resize-none"></textarea>
+                <button onclick="copyBookingCode()" class="w-full py-2.5 bg-terracotta-500 hover:bg-terracotta-500/90 text-white rounded-full font-bold tracking-widest text-xs transition-all shadow flex items-center justify-center space-x-1">
+                    <span>📋 一鍵複製預約代碼</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-sage-100 py-4 text-center text-[10px] text-sage-400 bg-oatmeal-50">
+        <p>© 2026 島宇手作 Island Space. 靜下來，在浩瀚宇宙找到靈魂歸宿。🐢</p>
+    </footer>
+
+    <script>
+        const lpDict = {
+            1: "【創始者】具備強大的獨立開創精神。最近可能在工作上有些迷茫焦慮，但您體內的太陽神經叢能量充沛，大膽做自己最想做的決定吧！☀️",
+            2: "【合作者】心思極為細膩，直覺感應與同理心特別強。最近容易因太在意他人看法而把心事悶著，慢慢提醒您：多照顧呼吸、疼惜自己。🌿",
+            3: "【創意者】天生充滿豐富的想像力與表達藝術。若最近容易失眠、迷茫，代表靈魂能量有些塞車。白水晶與拉長石能幫您清空多餘雜音。🔮",
+            4: "【建造者】追求穩健、條理與絕對的安全感。當生活或關係出現不可抗變化時最易陷入慢性焦慮，安心長老阿寶最想給您一個厚實的抱抱。🐢",
+            5: "【挑戰者】生來熱愛自由、第六感相當靈敏。容易因為方向太多而分心卡關，波卡使者提醒您：走得慢也是在向前進，只要每一步都踏實。✨",
+            6: "【奉獻者】責任心與付出之愛特別重，最易因家庭或關係裡的情緒勒索感到內耗。您現在最需要的是每天留一小時給自己完全放空。🌙",
+            7: "【探索者】習慣理性分析、向內探索自省。若最近大腦想太多，心輪與頂輪負擔會加重，建議在空間或床頭擺放水晶原礦進行能量消磁。💎",
+            8: "【顯化者】具備極強的財富顯化能力。你很有行動力，但也容易因為財務焦慮或未來開銷而感到緊繃，喜慶爆米花盆最能幫您釋放壓力。🍿",
+            9: "【博愛者】內心充盈著高頻的靈性與悲天憫人之愛，直覺极其敏锐。如果您最近感到孤單，代表靈魂正在呼喚你，是時候預約一對一深度調頻了。🌌"
+        };
+
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = text;
+            toast.style.transform = 'translateY(0px) translateX(-50%)';
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.transform = 'translateY(-80px) translateX(-50%)';
+                toast.style.opacity = '0';
+            }, 2500);
+        }
+
+        function calculateLifePath(birthdateStr) {
+            if (!birthdateStr) return null;
+            const digits = birthdateStr.replace(/\D/g, '');
+            if (digits.length !== 8) return null;
+            let sum = digits.split('').reduce((acc, d) => acc + parseInt(d), 0);
+            while (sum > 9) {
+                sum = sum.toString().split('').reduce((acc, d) => acc + parseInt(d), 0);
+            }
+            return sum;
+        }
+
+        function selectBookingService(id, price, title) {
+            document.querySelectorAll('.booking-card').forEach(card => {
+                card.classList.remove('border-sage-500', 'bg-sage-50/50', 'ring-1', 'ring-sage-500');
+                card.querySelector('.booking-radio span').classList.add('hidden');
+            });
+
+            const activeCard = window.event.currentTarget;
+            activeCard.classList.add('border-sage-500', 'bg-sage-50/50', 'ring-1', 'ring-sage-500');
+            activeCard.querySelector('.booking-radio span').classList.remove('hidden');
+
+            document.getElementById('bk-service-display').value = `${title} (NT$ ${price})`;
+            document.getElementById('bk-service-id').value = id;
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function onBirthdateChange() {
+            const birthValue = document.getElementById('bk-birthday').value;
+            const lpNum = calculateLifePath(birthValue);
+
+            const preview = document.getElementById('bk-numerology-preview');
+            const numSpan = document.getElementById('num-lp');
+            const descP = document.getElementById('num-desc');
+
+            if (lpNum) {
+                numSpan.innerText = lpNum;
+                descP.innerText = lpDict[lpNum] || "慢慢期待與您溫柔對話。";
+
+                preview.classList.remove('hidden');
+                setTimeout(() => {
+                    preview.classList.remove('scale-95', 'opacity-0');
+                    preview.classList.add('scale-100', 'opacity-100');
+                }, 50);
+            } else {
+                preview.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    preview.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function generateBookingManifest() {
+            const name = document.getElementById('bk-linename').value.trim();
+            const bday = document.getElementById('bk-birthday').value;
+            const service = document.getElementById('bk-service-display').value;
+            const theme = document.getElementById('bk-theme').value;
+            const problem = document.getElementById('bk-problem').value.trim() || "無特別卡點補充，等候諮詢一併暢聊。";
+
+            if (!name) {
+                showToast("請填寫您的 LINE 暱稱以利沐曦老師登記喔 🌿");
+                document.getElementById('bk-linename').focus();
+                return;
+            }
+            if (!bday) {
+                showToast("請選擇出生年月日以利計算靈盤對齊 🧭");
+                document.getElementById('bk-birthday').focus();
+                return;
+            }
+            if (!service) {
+                showToast("請先點選左側您要預約的諮詢服務 🔮");
+                return;
+            }
+
+            const lpNum = calculateLifePath(bday);
+
+            const manifest = `【島宇手作 🐢 深度靈魂藍圖預約單】
+-----------------------------------------
+島民暱稱：${name}
+西元生日：${bday.replace(/-/g, '/')}
+自動分析主命數：${lpNum} 號人 🔮
+預約項目：${service}
+調頻主題：${theme}
+卡點狀況：${problem}
+-----------------------------------------
+💡 沐曦島主，我已填寫好預約小程式，想正式排定一對一深度對話時間，請幫我與靈魂藍圖能量對齊！`;
+
+            document.getElementById('booking-manifest-txt').value = manifest;
+            document.getElementById('booking-manifest-box').classList.remove('hidden');
+            document.getElementById('booking-manifest-box').scrollIntoView({ behavior: 'smooth' });
+
+            showToast("代碼生成成功！請至下方複製 🎫");
+        }
+
+        function copyBookingCode() {
+            const txt = document.getElementById('booking-manifest-txt');
+            txt.select();
+            txt.setSelectionRange(0, 99999);
+
+            try {
+                const success = document.execCommand('copy');
+                if (success) {
+                    showToast("預約代碼複製成功！請回 LINE 貼上發送給沐曦 💚");
+                } else {
+                    showToast("複製失敗，請長按文字手動複製。");
+                }
+            } catch (err) {
+                showToast("瀏覽器不支援，請手動複製。");
+            }
+        }
+    </script>
+</body>
+</html>
